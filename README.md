@@ -7,7 +7,7 @@
 Runs a hardware acceptance check, installs a pinned toolchain, and starts nothing on its own.
 
 [![ci](https://github.com/evya1/server-bootstrap/actions/workflows/ci.yml/badge.svg)](https://github.com/evya1/server-bootstrap/actions/workflows/ci.yml)
-[![version](https://img.shields.io/badge/version-v2.3.2-2563eb.svg)](VERSION)
+[![version](https://img.shields.io/badge/version-v2.4.0-2563eb.svg)](VERSION)
 [![license](https://img.shields.io/badge/license-MIT-2563eb.svg)](LICENSE)
 [![ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](https://ubuntu.com/)
 [![zsh](https://img.shields.io/badge/Zsh-login%20shell-4EAA25?logo=zsh&logoColor=white)](https://www.zsh.org/)
@@ -23,7 +23,7 @@ the ML build needs **10 GB free for CPU or 30 GB for CUDA**. Open a root shell
 with `sudo -i` first if needed, then paste the complete block:
 
 ```bash
-V=2.3.2
+V=2.4.0
 BASE=https://github.com/evya1/server-bootstrap/releases/download/v$V
 cd /root
 command -v wget >/dev/null && [ -s /etc/ssl/certs/ca-certificates.crt ] || { tries=0; \
@@ -84,15 +84,20 @@ foundation. Connect with VS Code Remote-SSH and open an integrated terminal to
 finish any pending extension installation. More commands and rerun details are
 in [Quick start](docs/QUICKSTART.md).
 
+To upgrade an existing server, download the new release and follow the
+[upgrade guide](docs/QUICKSTART.md#upgrade-to-a-newer-bootstrap-release).
+Version 2.4.0 moves Node.js from 24 to 26 LTS and refreshes the ML locks;
+the [release notes](CHANGELOG.md#240) list the dependency changes.
+
 ## What gets installed
 
 | Area | Component |
 | --- | --- |
 | Shell | Zsh, pinned Oh My Zsh and server aliases |
 | CLI toolkit | [Apt package manifest](config/packages.txt): search, navigation, network and build tools, plus `git`, `git-lfs` and `rclone` |
-| Git and tunnels | Checksum-verified GitHub CLI 2.102.0 (`gh`) and ngrok 3.39.11 CLI |
-| Node | Checksum-verified Node.js 24.21.0 LTS for x64 or ARM64 |
-| Coding agents | Claude Code 2.1.293, OpenAI Codex 0.161.0 and pi 1.0.4, isolated in `/opt/ai-cli` |
+| Git and tunnels | Checksum-verified GitHub CLI 2.106.0 (`gh`) and ngrok 3.39.13 CLI |
+| Node | Checksum-verified Node.js 26.14.0 LTS for x64 or ARM64 |
+| Coding agents | Claude Code 2.1.335, OpenAI Codex 0.173.0 and pi 1.8.0, isolated in `/opt/ai-cli` |
 | Python and ML | uv, an isolated base environment, and the full plan's locked Python 3.12 ML environment for PyTorch, vision, Jupyter and language tooling |
 | Editor and keys | 49 VS Code Remote-SSH extensions and a root-only API key file managed by `server-secrets` |
 | Hardware | `server-accept`: CPU, RAM, disk and available GPU checks before profiles or bundles |
@@ -114,6 +119,7 @@ only when you request them.
 | [Architecture](docs/ARCHITECTURE.md) | Modules and responsibility boundaries |
 | [Bundle contract](docs/BUNDLE-CONTRACT.md) | Requirements for workload archives |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Failures and recovery |
+| [Docker plan](docs/DOCKER-PLAN.md) | Proposed image variants, validation and deployment after the release |
 | [Changelog](CHANGELOG.md) | Release changes |
 
 [CI checks](https://github.com/evya1/server-bootstrap/actions/workflows/ci.yml)

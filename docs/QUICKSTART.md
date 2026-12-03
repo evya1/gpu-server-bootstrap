@@ -51,7 +51,7 @@ uses the 50 GB acceptance policy above and deletes the bootstrap archive and
 sidecar once the foundation has installed:
 
 ```bash
-V=2.3.2
+V=2.4.0
 BASE=https://github.com/evya1/server-bootstrap/releases/download/v$V
 cd /root
 command -v wget >/dev/null && [ -s /etc/ssl/certs/ca-certificates.crt ] || { tries=0; \
@@ -111,8 +111,8 @@ has already installed. A typical directory contains:
 ```text
 server-provision.sh
 provision-plan.sh
-server-bootstrap-2.3.2.tar.gz
-server-bootstrap-2.3.2.tar.gz.sha256
+server-bootstrap-2.4.0.tar.gz
+server-bootstrap-2.4.0.tar.gz.sha256
 <workload>-<version>.tar.gz
 <workload>-<version>.tar.gz.sha256
 ```
@@ -227,6 +227,29 @@ versions are verified on rerun. Existing VS Code extensions are skipped and
 missing or failed ones are retried. For workload bundles, the same version and
 hash are skipped, a newer version is installed, and the same version with a
 different hash is rejected unless forced after review.
+
+### Upgrade to a newer bootstrap release
+
+The installed `server-bootstrap` command repairs the installed release; it
+does not fetch a newer one. Download the desired release's provisioner, plan,
+archive and checksum sidecar into a new directory, verify the sidecar as for
+the first installation, and run that directory's provisioner with its plan.
+Review any custom plan settings before carrying them forward. A newer release
+installs its own pinned tools, and a changed ML lock rebuilds the environment
+before switching to it. Model weights and datasets are still separate.
+
+The package manifest uses Ubuntu 24.04 repositories. Bootstrap refreshes apt
+metadata and installs the manifest's current package candidates. Upgrading
+other installed Ubuntu packages is a separate opt-in, run as root:
+
+```bash
+RUN_APT_UPGRADE=1 server-bootstrap
+```
+
+This runs `apt-get upgrade` through the existing NVIDIA/CUDA protection checks
+and fails if a simulated transaction would change an installed protected
+package. It does not upgrade Ubuntu to another release. Existing VS Code
+extensions continue to use VS Code's own update mechanism.
 
 ## Command reference
 

@@ -1,5 +1,5 @@
-# Pinned GitHub CLI release used by server-bootstrap 2.3.2.
-# Assets: gh_2.102.0_linux_amd64.tar.gz / gh_2.102.0_linux_arm64.tar.gz
-# Source: https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_checksums.txt
-linux-amd64 bb766f710eef8ede859c18578c72c327597cd4c8a85b06001b1f3843c6019386
-linux-arm64 7862c86c72f43df3a2d93ddde6f473285b4e2af61b494849846827e513ef6484
+# Pinned GitHub CLI release used by server-bootstrap 2.4.0.
+# Assets: gh_2.106.0_linux_amd64.tar.gz / gh_2.106.0_linux_arm64.tar.gz
+# Source: https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_checksums.txt
+linux-amd64 a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033
+linux-arm64 5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67

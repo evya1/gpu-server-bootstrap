@@ -2,7 +2,46 @@
 
 ## Unreleased
 
-Nothing merged since 2.3.2.
+Nothing beyond the 2.4.0 release candidate.
+
+## 2.4.0
+
+*Release candidate prepared 2026-12-03; not published.*
+
+### Changed
+
+- **Refreshed all seven foundation release pins** with
+  `tools/refresh-pins.sh --write`: Node.js `24.21.0` to `26.14.0` LTS,
+  GitHub CLI `2.102.0` to `2.106.0`, uv `0.12.23` to `0.13.12`, ngrok
+  `3.39.11` to `3.39.13`, Claude Code `2.1.293` to `2.1.335`, Codex
+  `0.161.0` to `0.173.0`, and pi `1.0.4` to `1.8.0`. Binary checksums are
+  refreshed for x86-64 and ARM64; the coding agents remain exact-version npm
+  installs. The pinned Oh My Zsh commit is unchanged.
+  ([#98](https://github.com/evya1/server-bootstrap/issues/98))
+- **Regenerated all three ML locks with uv `0.13.12`.** The two CPU locks
+  refresh 81 package selections each, and the CUDA 13.0 lock refreshes 84.
+  These include NumPy `2.5.5`, pandas `3.1.2`, Pillow `13.0.0`, OpenCV
+  `5.1.0.95`, JupyterLab `4.6.6`, Transformers `5.25.1`, Datasets `5.2.0`,
+  Hugging Face Hub `2.5.0`, and spaCy `3.8.18`. PyTorch `2.14.0` and
+  torchvision `0.29.0` stay paired: the official CUDA 13.0 index does not
+  provide PyTorch `2.15.0`, and the CPU index does not provide torchvision
+  `0.29.2`. Ubuntu 24.04, Python 3.12 and the supported backends are unchanged.
+- **Updated the pinned GitHub Actions:** `actions/upload-artifact` `7.0.1`
+  to `7.0.2` and `softprops/action-gh-release` `3.0.3` to `3.0.5`, using
+  their full commit SHAs. The latter includes the maintenance update beyond
+  the existing `3.0.4` Dependabot proposal.
+
+### Added
+
+- An explicit upgrade guide distinguishing a newer bootstrap release,
+  distribution package upgrades and VS Code's extension updates. Broad apt
+  upgrades stay opt-in through `RUN_APT_UPGRADE=1`, with the existing
+  NVIDIA/CUDA transaction protection.
+- A [Docker deployment plan](docs/DOCKER-PLAN.md) for a separate follow-up:
+  foundation and CPU images on x86-64 and ARM64, then a tested x86-64 CUDA
+  image. It covers verified release inputs, environments outside workspace
+  mounts, runtime credentials, acceptance tests and measured deployment time.
+  No Dockerfile or deployment image ships in this release candidate.
 
 ## 2.3.2
 

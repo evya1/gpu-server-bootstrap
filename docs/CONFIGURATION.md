@@ -8,7 +8,7 @@ convenient place to export them.
 | Variable | Default | Meaning |
 |---|---:|---|
 | `WORKSPACE_ROOT` | `/workspace` | workspace root |
-| `RUN_APT_UPGRADE` | `0` | run full apt upgrade; fails if its simulated plan would change an installed NVIDIA driver or CUDA package |
+| `RUN_APT_UPGRADE` | `0` | run `apt-get upgrade` for installed Ubuntu packages; fails if its simulated plan would change an installed NVIDIA driver or CUDA package |
 | `INSTALL_ZSH` | `1` | configure Zsh and set it as root's login shell |
 | `INSTALL_OH_MY_ZSH` | `1` | install and load pinned Oh My Zsh |
 | `INSTALL_NODEJS` | `1` | install checksum-verified Node.js LTS |
@@ -95,9 +95,9 @@ to it would install a second, unpinned copy.
 SHA-256 per architecture, then linked at `/usr/local/bin/gh` with its man pages:
 
 ```bash
-GH_VERSION=2.102.0
-GH_SHA256_X64=bb766f710eef8ede859c18578c72c327597cd4c8a85b06001b1f3843c6019386
-GH_SHA256_ARM64=7862c86c72f43df3a2d93ddde6f473285b4e2af61b494849846827e513ef6484
+GH_VERSION=2.106.0
+GH_SHA256_X64=a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033
+GH_SHA256_ARM64=5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67
 ```
 
 The distribution package lags upstream by many minor versions and is missing
@@ -118,9 +118,9 @@ from ngrok's own apt repository, verifies its SHA-256, and places the one binary
 it contains at `/usr/local/bin/ngrok`:
 
 ```bash
-NGROK_VERSION=3.39.11
-NGROK_SHA256_X64=e51aa234283bcf20a777e21a624b2a3501b058b3d5a1faec59106311dbe30395
-NGROK_SHA256_ARM64=b307de23bddc13a5729b2c8d2283fe98166e2d211d59ceeb62204ff216798bcc
+NGROK_VERSION=3.39.13
+NGROK_SHA256_X64=7b8d56ff9eff875b4b5668e29c1d5c1a3be948991884bfa98d8c4f1c958dd9e0
+NGROK_SHA256_ARM64=a57e535f63f0cf787b8c0d7e3870f6f63be96cca1d4cd3943e94d468da80246d
 ```
 
 The checksums are the ones ngrok's `Packages` index records for each package
@@ -145,13 +145,13 @@ restores the pinned version.
 
 ## Node.js and coding-agent CLIs
 
-The release installs the official Node.js 24.21.0 LTS binary archive and checks
+The release installs the official Node.js 26.14.0 LTS binary archive and checks
 the architecture-specific SHA-256 before extraction:
 
 ```bash
-NODE_VERSION=24.21.0
-NODE_SHA256_X64=fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6
-NODE_SHA256_ARM64=6ad1325edbdb5649c379b75a237147a666c95d4f9ae8d340fef2d1575d289ad2
+NODE_VERSION=26.14.0
+NODE_SHA256_X64=9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1
+NODE_SHA256_ARM64=99064162db575e6a4cf77a6c34ea278b41d535808078766ec6ebd833915e872b
 NODE_INSTALL_ROOT=/opt/nodejs
 ```
 
@@ -164,10 +164,10 @@ system prefix, in one npm transaction:
 ```bash
 AI_CLI_PREFIX=/opt/ai-cli
 NPM_REGISTRY=https://registry.npmjs.org/
-CLAUDE_CODE_VERSION=2.1.293
+CLAUDE_CODE_VERSION=2.1.335
 CLAUDE_CODE_DISABLE_AUTOUPDATER=1
-CODEX_VERSION=0.161.0
-PI_VERSION=1.0.4
+CODEX_VERSION=0.173.0
+PI_VERSION=1.8.0
 ```
 
 These are exact-version npm installs. Unlike Node.js, uv, `gh` and ngrok,
