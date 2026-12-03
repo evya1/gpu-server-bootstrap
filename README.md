@@ -97,7 +97,7 @@ the [release notes](CHANGELOG.md#240) list the dependency changes.
 | CLI toolkit | [Apt package manifest](config/packages.txt): search, navigation, network and build tools, plus `git`, `git-lfs` and `rclone` |
 | Git and tunnels | Checksum-verified GitHub CLI 2.106.0 (`gh`) and ngrok 3.39.13 CLI |
 | Node | Checksum-verified Node.js 26.14.0 LTS for x64 or ARM64 |
-| Coding agents | Claude Code 2.1.335, OpenAI Codex 0.173.0 and pi 1.8.0, isolated in `/opt/ai-cli` |
+| Coding agents | Claude Code 2.1.336, OpenAI Codex 0.173.0 and pi 1.8.0, isolated in `/opt/ai-cli` |
 | Python and ML | uv, an isolated base environment, and the full plan's locked Python 3.12 ML environment for PyTorch, vision, Jupyter and language tooling |
 | Editor and keys | 49 VS Code Remote-SSH extensions and a root-only API key file managed by `server-secrets` |
 | Hardware | `server-accept`: CPU, RAM, disk and available GPU checks before profiles or bundles |

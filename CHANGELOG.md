@@ -2,18 +2,18 @@
 
 ## Unreleased
 
-Nothing beyond the 2.4.0 release candidate.
+Nothing merged since 2.4.0.
 
 ## 2.4.0
 
-*Release candidate prepared 2026-12-03; not published.*
+*Released 2026-12-03.*
 
 ### Changed
 
 - **Refreshed all seven foundation release pins** with
   `tools/refresh-pins.sh --write`: Node.js `24.21.0` to `26.14.0` LTS,
   GitHub CLI `2.102.0` to `2.106.0`, uv `0.12.23` to `0.13.12`, ngrok
-  `3.39.11` to `3.39.13`, Claude Code `2.1.293` to `2.1.335`, Codex
+  `3.39.11` to `3.39.13`, Claude Code `2.1.293` to `2.1.336`, Codex
   `0.161.0` to `0.173.0`, and pi `1.0.4` to `1.8.0`. Binary checksums are
   refreshed for x86-64 and ARM64; the coding agents remain exact-version npm
   installs. The pinned Oh My Zsh commit is unchanged.
@@ -41,7 +41,7 @@ Nothing beyond the 2.4.0 release candidate.
   foundation and CPU images on x86-64 and ARM64, then a tested x86-64 CUDA
   image. It covers verified release inputs, environments outside workspace
   mounts, runtime credentials, acceptance tests and measured deployment time.
-  No Dockerfile or deployment image ships in this release candidate.
+  No Dockerfile or deployment image ships in this release.
 
 ## 2.3.2
 
