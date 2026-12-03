@@ -1,5 +1,5 @@
-# Pinned uv release used by server-bootstrap 2.3.2.
+# Pinned uv release used by server-bootstrap 2.4.0.
 # Assets: uv-x86_64-unknown-linux-gnu.tar.gz / uv-aarch64-unknown-linux-gnu.tar.gz
-# Source: https://github.com/astral-sh/uv/releases/download/0.12.23/
-x86_64-unknown-linux-gnu  9167d72b3319674b6303c4cbe071854bba13ebdf3d76b1a7cbdc175471fb66d6
-aarch64-unknown-linux-gnu 6524bd338177ed50d035d39354e12545e993bbeba2ecbddf0480c5b3a81d313f
+# Source: https://github.com/astral-sh/uv/releases/download/0.13.12/
+x86_64-unknown-linux-gnu  0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee
+aarch64-unknown-linux-gnu 33566e9a9736a658745e843cae59e9d749c46b370ec1a96394a1bbae4cfc64bc
